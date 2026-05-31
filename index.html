@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rapport de fin de quart</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy:        #10233f;
+      --navy-mid:    #1a3560;
+      --navy-pale:   #eaeff7;
+      --navy-xpale:  #f4f7fb;
+      --accent:      #c8922a;
+      --accent-pale: #fdf3e3;
+      --success:     #1a7a4a;
+      --danger:      #c0392b;
+      --border:      #cdd5e3;
+      --bg:          #edf0f6;
+      --text:        #1a2535;
+      --muted:       #6b7a95;
+      --radius:      12px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ─── HEADER ─── */
+    .page-header {
+      background: var(--navy);
+      padding: 22px 36px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 3px 18px rgba(16,35,63,.4);
+    }
+    .logo-icon {
+      width: 44px; height: 44px;
+      background: var(--accent);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; flex-shrink: 0;
+    }
+    .page-header h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.45rem; font-weight: 400;
+      color: #fff; letter-spacing: .2px;
+    }
+    .page-header p { font-size: .78rem; color: #8fa3c0; margin-top: 2px; }
+
+    /* ─── LAYOUT ─── */
+    .page-body {
+      max-width: 1040px;
+      margin: 28px auto;
+      padding: 0 22px 60px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    /* ─── CARD ─── */
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .card-header {
+      display: flex; align-items: center; gap: 12px;
+      padding: 14px 22px;
+      background: var(--navy-pale);
+      border-bottom: 1px solid var(--border);
+    }
+    .step {
+      width: 26px; height: 26px;
+      background: var(--navy);
+      color: #fff; border-radius: 50%;
+      font-size: .72rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .card-header h2 {
+      font-size: .88rem; font-weight: 700;
+      color: var(--navy);
+      text-transform: uppercase; letter-spacing: .5px;
+    }
+    .card-body { padding: 22px; }
+
+    /* ─── FORM ─── */
+    .field-label {
+      display: block;
+      font-size: .75rem; font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase; letter-spacing: .5px;
+      margin-bottom: 6px;
+    }
+    .field-label.required::after { content: " *"; color: var(--danger); }
+
+    .form-control, .form-select {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .9rem; color: var(--text);
+      background: #fff;
+      transition: border-color .2s, box-shadow .2s;
+      -webkit-appearance: none;
+    }
+    .form-control:focus, .form-select:focus {
+      outline: none;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(16,35,63,.1);
+    }
+    .form-select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='7' viewBox='0 0 11 7'%3E%3Cpath d='M1 1l4.5 4.5L10 1' stroke='%236b7a95' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 13px center;
+      padding-right: 36px;
+    }
+    textarea.form-control { min-height: 88px; resize: vertical; line-height: 1.5; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: 110px 110px 1fr auto; gap: 10px; align-items: end; }
+    @media (max-width: 620px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .grid-3 { grid-template-columns: 1fr 1fr; }
+    }
+    .field-group { display: flex; flex-direction: column; }
+    .mt2 { margin-top: 8px; }
+
+    /* ─── TOGGLE ROW ─── */
+    .toggle-row {
+      display: flex; align-items: center;
+      justify-content: space-between; gap: 14px;
+    }
+    .toggle-label { font-size: .95rem; font-weight: 500; color: var(--text); }
+    .toggle-select { width: 96px !important; flex-shrink: 0; }
+    .toggle-details {
+      margin-top: 14px;
+      padding: 16px;
+      background: var(--navy-xpale);
+      border-radius: 8px;
+      border-left: 3px solid var(--navy);
+    }
+    .hidden { display: none !important; }
+    .gap-14 { height: 16px; }
+
+    /* ─── BRIS ─── */
+    .bris-item {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+    .btn-add {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 16px;
+      background: transparent;
+      border: 1.5px dashed var(--navy);
+      color: var(--navy);
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .83rem; font-weight: 600;
+      cursor: pointer; transition: background .2s;
+    }
+    .btn-add:hover { background: var(--navy-pale); }
+    .btn-remove {
+      padding: 9px 13px;
+      background: transparent;
+      border: 1.5px solid #e8c4c0;
+      color: var(--danger);
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .8rem; font-weight: 700;
+      cursor: pointer; transition: background .2s;
+      white-space: nowrap;
+      height: 40px;
+    }
+    .btn-remove:hover { background: #fdf0ee; }
+
+    /* ─── ACTION BUTTONS ─── */
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 480px) { .actions { grid-template-columns: 1fr; } }
+    .btn {
+      padding: 14px 20px; border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .95rem; font-weight: 600;
+      cursor: pointer; border: none;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      transition: transform .15s, box-shadow .15s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-ghost {
+      background: var(--navy-pale); color: var(--navy);
+      border: 1.5px solid var(--border);
+    }
+    .btn-ghost:hover { box-shadow: 0 4px 12px rgba(16,35,63,.12); }
+    .btn-solid {
+      background: var(--navy); color: #fff;
+      box-shadow: 0 4px 14px rgba(16,35,63,.28);
+    }
+    .btn-solid:hover { background: var(--navy-mid); box-shadow: 0 6px 18px rgba(16,35,63,.34); }
+
+    /* ─── RAPPORT APERÇU ─── */
+    #zoneRapport { animation: fadeUp .3s ease; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .rapport-wrap {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    /* En-tête du rapport */
+    .rapport-header {
+      background: var(--navy);
+      color: #fff;
+      padding: 22px 26px;
+    }
+    .quart-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-size: .68rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .9px;
+      padding: 3px 11px; border-radius: 20px;
+      margin-bottom: 9px;
+    }
+    .rapport-header h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.3rem; font-weight: 400;
+      margin-bottom: 8px;
+    }
+    .rapport-meta {
+      display: flex; flex-wrap: wrap; gap: 18px;
+      font-size: .82rem; color: #8fa3c0;
+    }
+    .rapport-meta strong { color: #c8d8ec; font-weight: 600; }
+
+    /* Corps du rapport */
+    .rapport-body {
+      padding: 20px 24px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+
+    /* Section avec contenu réel (important) */
+    .rapport-section {
+      border-left: 4px solid var(--navy);
+      background: var(--navy-xpale);
+      padding: 13px 16px;
+      border-radius: 0 8px 8px 0;
+    }
+    /* Section vide / RAS */
+    .rapport-section.ras {
+      border-left-color: #c8d0dc;
+      background: #f8f9fb;
+    }
+    .rapport-section-title {
+      font-size: .7rem; font-weight: 800;
+      text-transform: uppercase; letter-spacing: .7px;
+      color: var(--navy);
+      margin-bottom: 7px;
+    }
+    .rapport-section.ras .rapport-section-title { color: #9aa5b8; }
+
+    /* ── Mise en forme du contenu ── */
+    .rapport-section-content {
+      white-space: pre-wrap;
+      line-height: 1.65;
+      font-size: .9rem;
+    }
+    /* RAS → gris discret */
+    .rapport-section.ras .rapport-section-content {
+      color: #9aa5b8;
+      font-size: .86rem;
+      font-style: italic;
+    }
+    /* Contenu important → couleur foncée */
+    .rapport-section:not(.ras) .rapport-section-content {
+      color: var(--text);
+    }
+
+    /* Étiquettes intégrées dans le contenu (Agent absent, Remplacé par, etc.) */
+    .rapport-section-content .lbl {
+      font-size: .72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      color: var(--navy);
+      display: block;
+      margin-top: 6px;
+      margin-bottom: 2px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .rapport-section-content .lbl:first-child { margin-top: 0; }
+
+    /* Valeurs importantes en gras + couleur navy */
+    .rapport-section-content .val {
+      font-weight: 600;
+      color: var(--navy-mid);
+    }
+
+    /* Ligne de bris individuelle */
+    .bris-ligne {
+      display: flex; align-items: baseline; gap: 8px;
+      padding: 4px 0;
+      border-bottom: 1px dashed #d5dce8;
+    }
+    .bris-ligne:last-child { border-bottom: none; }
+    .bris-tag {
+      display: inline-block;
+      background: var(--navy);
+      color: #fff;
+      font-size: .68rem; font-weight: 700;
+      letter-spacing: .5px;
+      padding: 2px 8px; border-radius: 4px;
+      flex-shrink: 0;
+    }
+    .bris-detail { font-size: .88rem; color: var(--muted); }
+
+    /* Pied du rapport */
+    .rapport-footer {
+      display: flex; gap: 10px; flex-wrap: wrap;
+      padding: 14px 22px;
+      background: var(--navy-pale);
+      border-top: 1px solid var(--border);
+    }
+    .btn-sm {
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .82rem; font-weight: 600;
+      cursor: pointer;
+      border: 1.5px solid var(--border);
+      background: #fff; color: var(--navy);
+      display: flex; align-items: center; gap: 6px;
+      transition: background .15s;
+    }
+    .btn-sm:hover { background: var(--navy-pale); }
+
+    /* ─── FOOTER ─── */
+    .page-footer {
+      text-align: center; padding: 20px;
+      color: var(--muted); font-size: .78rem;
+    }
+    .page-footer strong { color: var(--navy); }
+
+    /* ─── TOAST ─── */
+    #toast {
+      position: fixed; bottom: 26px; right: 26px;
+      background: var(--navy); color: #fff;
+      padding: 11px 20px; border-radius: 10px;
+      font-size: .86rem; font-weight: 500;
+      box-shadow: 0 6px 20px rgba(0,0,0,.22);
+      opacity: 0; transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity .25s, transform .25s;
+      z-index: 999;
+    }
+    #toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+<header class="page-header">
+  <div class="logo-icon">📋</div>
+  <div>
+    <h1>Rapport de fin de quart</h1>
+    <p>Commissionnaires du Québec — Congrès Montréal</p>
+  </div>
+</header>
+
+<div class="page-body">
+
+  <form id="rapportForm">
+
+    <!-- CARTE 1 : Informations générales -->
+    <div class="card">
+      <div class="card-header">
+        <div class="step">1</div>
+        <h2>Informations générales</h2>
+      </div>
+      <div class="card-body">
+        <div class="grid-2">
+          <div class="field-group">
+            <label class="field-label required">Quart</label>
+            <select id="quart" class="form-select" required>
+              <option value="">Choisir un quart…</option>
+              <option value="Quart de Jour">🌤 Jour</option>
+              <option value="Quart de Soir">🌆 Soir</option>
+              <option value="Quart de Nuit">🌙 Nuit</option>
+              <option value="Quart de Jour FDS">🌤 FDS Jour</option>
+              <option value="Quart de Nuit FDS">🌙 FDS Nuit</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label required">Date</label>
+            <input type="date" id="dateRapport" class="form-control" required>
+          </div>
+        </div>
+
+        <div class="gap-14"></div>
+
+        <div class="grid-2">
+          <div class="field-group">
+            <label class="field-label required">Rapport rédigé par</label>
+            <select id="redigePar" class="form-select" required onchange="toggleAutre('redigePar','autreRedigePar')">
+              <option value="">Choisir…</option>
+              <option>William</option><option>Ederson</option><option>Marouane</option>
+              <option>Ghilas</option><option>Edouard</option><option>Jérémie</option>
+              <option>Joysmyth</option><option>Daniel</option><option>Val</option>
+              <option>Autre</option>
+            </select>
+            <input type="text" id="autreRedigePar" class="form-control mt2 hidden" placeholder="Nom complet">
+          </div>
+          <div class="field-group">
+            <label class="field-label required">Relevé par le lieutenant</label>
+            <select id="relevePar" class="form-select" required onchange="toggleAutre('relevePar','autreRelevePar')">
+              <option value="">Choisir…</option>
+              <option>William</option><option>Ederson</option><option>Marouane</option>
+              <option>Ghilas</option><option>Edouard</option><option>Jérémie</option>
+              <option>Joysmyth</option><option>Daniel</option><option>Val</option>
+              <option>Autre</option>
+            </select>
+            <input type="text" id="autreRelevePar" class="form-control mt2 hidden" placeholder="Nom complet">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARTE 2 : Personnel -->
+    <div class="card">
+      <div class="card-header">
+        <div class="step">2</div>
+        <h2>Présence du personnel</h2>
+      </div>
+      <div class="card-body">
+
+        <!-- Absence -->
+        <div class="toggle-row">
+          <span class="toggle-label">Absence</span>
+          <select id="absenceOuiNon" class="form-select toggle-select"
+            onchange="toggleSection('absenceOuiNon','absenceDetails',['absenceNom','absenceRemplacement'])">
+            <option value="Non">Non</option>
+            <option value="Oui">Oui</option>
+          </select>
+        </div>
+        <div id="absenceDetails" class="toggle-details hidden">
+          <div class="field-group" style="margin-bottom:12px">
+            <label class="field-label">Nom de l'agent absent</label>
+            <input type="text" id="absenceNom" class="form-control" placeholder="Ex : Lyes">
+          </div>
+          <div class="field-group">
+            <label class="field-label">Remplacement</label>
+            <textarea id="absenceRemplacement" class="form-control"
+              placeholder="Ex : Daniel remplacé par Lyes de 11 h à 07 h puis par Ouali de 07 h à 11 h"></textarea>
+          </div>
+        </div>
+
+        <div class="gap-14"></div>
+
+        <!-- Retard -->
+        <div class="toggle-row">
+          <span class="toggle-label">Retard</span>
+          <select id="retardOuiNon" class="form-select toggle-select"
+            onchange="toggleSection('retardOuiNon','retardDetails',['retardNom','retardHeure'])">
+            <option value="Non">Non</option>
+            <option value="Oui">Oui</option>
+          </select>
+        </div>
+        <div id="retardDetails" class="toggle-details hidden">
+          <div class="grid-2">
+            <div class="field-group">
+              <label class="field-label">Nom de l'agent</label>
+              <input type="text" id="retardNom" class="form-control" placeholder="Ex : William">
+            </div>
+            <div class="field-group">
+              <label class="field-label">Heure d'arrivée</label>
+              <input type="text" id="retardHeure" class="form-control" placeholder="Ex : 07h45">
+            </div>
+          </div>
+        </div>
+
+        <div class="gap-14"></div>
+
+        <!-- Départ hâtif -->
+        <div class="toggle-row">
+          <span class="toggle-label">Départ hâtif</span>
+          <select id="departOuiNon" class="form-select toggle-select"
+            onchange="toggleSection('departOuiNon','departDetails',['departNom','departHeure'])">
+            <option value="Non">Non</option>
+            <option value="Oui">Oui</option>
+          </select>
+        </div>
+        <div id="departDetails" class="toggle-details hidden">
+          <div class="grid-2">
+            <div class="field-group">
+              <label class="field-label">Nom de l'agent</label>
+              <input type="text" id="departNom" class="form-control" placeholder="Ex : Ghilas">
+            </div>
+            <div class="field-group">
+              <label class="field-label">Heure de départ</label>
+              <input type="text" id="departHeure" class="form-control" placeholder="Ex : 22h30">
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- CARTE 3 : Événements & messages -->
+    <div class="card">
+      <div class="card-header">
+        <div class="step">3</div>
+        <h2>Événements &amp; communications</h2>
+      </div>
+      <div class="card-body">
+
+        <!-- Événements -->
+        <div class="toggle-row">
+          <span class="toggle-label">Événements</span>
+          <select id="evenementOuiNon" class="form-select toggle-select"
+            onchange="toggleSection('evenementOuiNon','evenementZone',['evenementDetails'])">
+            <option value="Non">Non</option>
+            <option value="Oui">Oui</option>
+          </select>
+        </div>
+        <div id="evenementZone" class="toggle-details hidden">
+          <label class="field-label">Description des événements</label>
+          <textarea id="evenementDetails" class="form-control" placeholder="Les événements Ayant eu lieu durant le quart…"></textarea>
+        </div>
+
+        <div class="gap-14"></div>
+
+        <!-- Message agents -->
+        <div class="toggle-row">
+          <span class="toggle-label">Message aux agents et lieutenants</span>
+          <select id="messageAgentsOuiNon" class="form-select toggle-select"
+            onchange="toggleSection('messageAgentsOuiNon','messageAgentsZone',['messageAgents'])">
+            <option value="Non">Non</option>
+            <option value="Oui">Oui</option>
+          </select>
+        </div>
+        <div id="messageAgentsZone" class="toggle-details hidden">
+          <label class="field-label">Message</label>
+          <textarea id="messageAgents" class="form-control" placeholder="Message à transmettre…"></textarea>
+        </div>
+
+        <div class="gap-14"></div>
+
+        <!-- Message Jérémie -->
+        <div class="toggle-row">
+          <span class="toggle-label">Message au coordonnateur Jérémie</span>
+          <select id="messageJeremieOuiNon" class="form-select toggle-select"
+            onchange="toggleSection('messageJeremieOuiNon','messageJeremieZone',['messageJeremie'])">
+            <option value="Non">Non</option>
+            <option value="Oui">Oui</option>
+          </select>
+        </div>
+        <div id="messageJeremieZone" class="toggle-details hidden">
+          <label class="field-label">Message</label>
+          <textarea id="messageJeremie" class="form-control" placeholder="Message à transmettre…"></textarea>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- CARTE 4 : Bris -->
+    <div class="card">
+      <div class="card-header">
+        <div class="step">4</div>
+        <h2>Bris — Équipements</h2>
+      </div>
+      <div class="card-body">
+        <div class="toggle-row">
+          <span class="toggle-label">Bris à signaler (ascenseur, monte-charge, autre)</span>
+          <select id="brisOuiNon" class="form-select toggle-select"
+            onchange="toggleSection('brisOuiNon','brisDetails')">
+            <option value="Non">Non</option>
+            <option value="Oui">Oui</option>
+          </select>
+        </div>
+        <div id="brisDetails" class="toggle-details hidden" style="padding-bottom:10px">
+          <div id="listeBris"></div>
+          <button type="button" class="btn-add" onclick="ajouterBris()">＋ Ajouter un bris</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOUTONS -->
+    <div class="actions">
+      <button type="button" class="btn btn-ghost" onclick="genererRapportSeulement()">👁 Aperçu du rapport</button>
+      <button type="button" class="btn btn-solid" onclick="envoyerRapport()">✉ Envoyer par courriel</button>
+    </div>
+
+  </form>
+
+  <!-- ZONE RAPPORT -->
+  <div id="zoneRapport" class="hidden">
+    <div class="rapport-wrap">
+      <div id="rapportGenere"></div>
+    </div>
+  </div>
+
+  <div class="page-footer">Développé par <strong>Ghilas Amri</strong> © 2026</div>
+
+</div><!-- /page-body -->
+
+<div id="toast"></div>
+
+<script>
+  document.getElementById('dateRapport').valueAsDate = new Date();
+  let compteurBris = 0;
+  ajouterBris();
+
+  /* ── TOAST ── */
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  /* ── TOGGLE SECTION (logique corrigée : vide les champs sur Non) ── */
+  function toggleSection(selectId, sectionId, champs = []) {
+    const select  = document.getElementById(selectId);
+    const section = document.getElementById(sectionId);
+    const actif   = select.value === 'Oui';
+
+    section.classList.toggle('hidden', !actif);
+
+    champs.forEach(id => {
+      const champ = document.getElementById(id);
+      if (champ) {
+        champ.required = actif;
+        if (!actif) champ.value = '';
+      }
+    });
+
+    if (selectId === 'brisOuiNon') {
+      document.querySelectorAll('.bris-type, .bris-numero').forEach(champ => {
+        champ.required = actif;
+        if (!actif) champ.value = '';
+      });
+      document.querySelectorAll('.bris-texte').forEach(champ => {
+        champ.required = false;
+        if (!actif) champ.value = '';
+      });
+    }
+  }
+
+  /* ── TOGGLE AUTRE ── */
+  function toggleAutre(selectId, inputId) {
+    const actif = document.getElementById(selectId).value === 'Autre';
+    const input = document.getElementById(inputId);
+    input.classList.toggle('hidden', !actif);
+    input.required = actif;
+  }
+
+  /* ── GET NOM ── */
+  function getNom(selectId, autreId) {
+    const s = document.getElementById(selectId);
+    return s.value === 'Autre' ? document.getElementById(autreId).value.trim() : s.value;
+  }
+
+  /* ── BRIS ── */
+  function creerOptions(liste) {
+    return liste.map(v => `<option value="${v}">${v}</option>`).join('');
+  }
+
+  function optionsSelonType(type) {
+    if (type === 'EM') return Array.from({length: 23}, (_, i) => i + 1);
+    if (type === 'AS') return Array.from({length: 7},  (_, i) => i + 1);
+    if (type === 'AP') return ['1','1A','3','3A','4','5','6','7','8','9','10','11','12','13','14','15','16'];
+    if (type === 'MC') return ['1','2','3'];
+    return ['Autre'];
+  }
+
+  function ajouterBris() {
+    compteurBris++;
+    const container = document.getElementById('listeBris');
+    const div = document.createElement('div');
+    div.className = 'bris-item';
+    div.id = `brisItem${compteurBris}`;
+    div.innerHTML = `
+      <div class="grid-3">
+        <div class="field-group">
+          <label class="field-label">Type</label>
+          <select class="form-select bris-type" onchange="changerNumeroBris(this)">
+            <option value="EM">EM</option>
+            <option value="AS">AS</option>
+            <option value="AP">AP</option>
+            <option value="MC">MC</option>
+            <option value="Autre">Autre</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Numéro</label>
+          <select class="form-select bris-numero">${creerOptions(optionsSelonType('EM'))}</select>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Détails (facultatif)</label>
+          <input type="text" class="form-control bris-texte" placeholder="Ex : hors service, problème de porte…">
+        </div>
+        <div style="padding-top:24px">
+          <button type="button" class="btn-remove" onclick="supprimerBris('brisItem${compteurBris}')">✕</button>
+        </div>
+      </div>`;
+    container.appendChild(div);
+    if (document.getElementById('brisOuiNon').value === 'Oui') {
+      div.querySelectorAll('.bris-type, .bris-numero').forEach(c => c.required = true);
+    }
+  }
+
+  function supprimerBris(id) {
+    if (document.querySelectorAll('.bris-item').length > 1) {
+      document.getElementById(id).remove();
+    } else {
+      showToast('⚠ Conservez au moins une ligne de bris.');
+    }
+  }
+
+  function changerNumeroBris(sel) {
+    sel.closest('.bris-item').querySelector('.bris-numero').innerHTML = creerOptions(optionsSelonType(sel.value));
+  }
+
+  /* ── DATE ── */
+  function formatDate(dateStr) {
+    return new Date(dateStr + 'T00:00:00').toLocaleDateString('fr-CA', {
+      day: '2-digit', month: 'long', year: 'numeric'
+    });
+  }
+
+  /* ── ESCAPE HTML ── */
+  function escapeHTML(text) {
+    return String(text)
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+      .replace(/"/g,'&quot;').replace(/'/g,'&#039;');
+  }
+
+  /* ── LIRE DONNÉES (logique du code corrigé) ── */
+  function lireDonneesRapport() {
+    const quart     = document.getElementById('quart').value;
+    const date      = formatDate(document.getElementById('dateRapport').value);
+    const redigePar = getNom('redigePar', 'autreRedigePar');
+    const relevePar = getNom('relevePar', 'autreRelevePar');
+
+    // Absence — logique corrigée : agent absent séparé du remplacement
+    let absence = null;
+    if (document.getElementById('absenceOuiNon').value === 'Oui') {
+      const agentAbsent  = document.getElementById('absenceNom').value.trim();
+      const remplacement = document.getElementById('absenceRemplacement').value.trim();
+      absence = { agentAbsent, remplacement };
+    }
+
+    // Retard
+    let retard = null;
+    if (document.getElementById('retardOuiNon').value === 'Oui') {
+      retard = {
+        nom:   document.getElementById('retardNom').value.trim(),
+        heure: document.getElementById('retardHeure').value.trim()
+      };
+    }
+
+    // Départ hâtif
+    let depart = null;
+    if (document.getElementById('departOuiNon').value === 'Oui') {
+      depart = {
+        nom:   document.getElementById('departNom').value.trim(),
+        heure: document.getElementById('departHeure').value.trim()
+      };
+    }
+
+    // Événements
+    let evenements = null;
+    if (document.getElementById('evenementOuiNon').value === 'Oui') {
+      evenements = document.getElementById('evenementDetails').value.trim();
+    }
+
+    // Message agents
+    let messageAgents = null;
+    if (document.getElementById('messageAgentsOuiNon').value === 'Oui') {
+      messageAgents = document.getElementById('messageAgents').value.trim();
+    }
+
+    // Bris
+    let bris = null;
+    if (document.getElementById('brisOuiNon').value === 'Oui') {
+      bris = [];
+      document.querySelectorAll('.bris-item').forEach(item => {
+        bris.push({
+          type:    item.querySelector('.bris-type').value,
+          numero:  item.querySelector('.bris-numero').value,
+          details: item.querySelector('.bris-texte').value.trim()
+        });
+      });
+    }
+
+    // Message Jérémie
+    let messageJeremie = null;
+    if (document.getElementById('messageJeremieOuiNon').value === 'Oui') {
+      messageJeremie = document.getElementById('messageJeremie').value.trim();
+    }
+
+    return { quart, date, redigePar, relevePar, absence, retard, depart, evenements, messageAgents, bris, messageJeremie };
+  }
+
+  /* ── CONSTRUIRE APERÇU HTML enrichi ── */
+  function construireApercuHTML() {
+    const r = lireDonneesRapport();
+
+    // Absence HTML
+    let absenceHTML;
+    if (r.absence) {
+      absenceHTML = `<span class="lbl">Agent absent</span><span class="val">${escapeHTML(r.absence.agentAbsent)}</span>` +
+                    `<span class="lbl">Remplacé par</span>${escapeHTML(r.absence.remplacement)}`;
+    } else {
+      absenceHTML = 'Aucune absence signalée.';
+    }
+
+    // Retard HTML
+    let retardHTML;
+    if (r.retard) {
+      retardHTML = `<span class="lbl">Agent</span><span class="val">${escapeHTML(r.retard.nom)}</span>` +
+                   `<span class="lbl">Heure d'arrivée</span><span class="val">${escapeHTML(r.retard.heure)}</span>`;
+    } else {
+      retardHTML = 'Aucun retard signalé.';
+    }
+
+    // Départ hâtif HTML
+    let departHTML;
+    if (r.depart) {
+      departHTML = `<span class="lbl">Agent</span><span class="val">${escapeHTML(r.depart.nom)}</span>` +
+                   `<span class="lbl">Heure de départ</span><span class="val">${escapeHTML(r.depart.heure)}</span>`;
+    } else {
+      departHTML = 'Aucun départ hâtif signalé.';
+    }
+
+    // Événements HTML
+    const evenementsHTML = r.evenements ? escapeHTML(r.evenements) : 'Aucun événement particulier signalé.';
+
+    // Message agents HTML
+    const msgAgentsHTML = r.messageAgents ? escapeHTML(r.messageAgents) : 'Aucun message à transmettre.';
+
+    // Bris HTML
+    let brisHTML;
+    if (r.bris && r.bris.length > 0) {
+      brisHTML = r.bris.map(b => {
+        const detail = b.details ? `<span class="bris-detail"> — ${escapeHTML(b.details)}</span>` : '';
+        return `<div class="bris-ligne"><span class="bris-tag">${escapeHTML(b.type)}-${escapeHTML(b.numero)}</span>${detail}</div>`;
+      }).join('');
+    } else {
+      brisHTML = 'Aucun bris signalé.';
+    }
+
+    // Message Jérémie HTML
+    const msgJeremieHTML = r.messageJeremie ? escapeHTML(r.messageJeremie) : 'Aucun message à transmettre.';
+
+    function section(titre, contenu, estRas) {
+      return `
+        <div class="rapport-section${estRas ? ' ras' : ''}">
+          <div class="rapport-section-title">${titre}</div>
+          <div class="rapport-section-content">${contenu}</div>
+        </div>`;
+    }
+
+    return `
+      <div class="rapport-header">
+        <div class="quart-badge">${escapeHTML(r.quart)}</div>
+        <h3>${escapeHTML(r.date)}</h3>
+        <div class="rapport-meta">
+          <span>✏ Rédigé par : <strong>${escapeHTML(r.redigePar)}</strong></span>
+          <span>🔄 Relevé par : <strong>${escapeHTML(r.relevePar)}</strong></span>
+        </div>
+      </div>
+      <div class="rapport-body">
+        ${section('Absence', absenceHTML, !r.absence)}
+        ${section('Retard', retardHTML, !r.retard)}
+        ${section('Départ hâtif', departHTML, !r.depart)}
+        ${section('Événements', evenementsHTML, !r.evenements)}
+        ${section('Message — Agents &amp; lieutenants', msgAgentsHTML, !r.messageAgents)}
+        ${section('Bris — Équipements', brisHTML, !r.bris)}
+        ${section('Message — Coordonnateur Jérémie', msgJeremieHTML, !r.messageJeremie)}
+      </div>
+      <div class="rapport-footer">
+        <button class="btn-sm" onclick="copierRapport()">📋 Copier le texte</button>
+        <button class="btn-sm" onclick="envoyerRapport()">✉ Envoyer par courriel</button>
+      </div>`;
+  }
+
+  /* ── TEXTE PLAIN POUR COURRIEL (logique du code corrigé) ── */
+  function construireRapport() {
+    const r = lireDonneesRapport();
+    const sep = '─'.repeat(50);
+
+    let txt = '';
+    txt += `${r.quart} — ${r.date}\n`;
+    txt += `${sep}\n`;
+    txt += `Rapport rédigé par : ${r.redigePar}\n`;
+    txt += `Relevé par le lieutenant : ${r.relevePar}\n`;
+    txt += `${sep}\n\n`;
+
+    // Absence
+    txt += `▸ ABSENCE\n`;
+    if (r.absence) {
+      txt += `Agent absent : ${r.absence.agentAbsent}\n`;
+      txt += `Remplacé par : ${r.absence.remplacement}\n`;
+    } else {
+      txt += `Aucune absence signalée.\n`;
+    }
+    txt += `\n`;
+
+    // Retard
+    txt += `▸ RETARD\n`;
+    txt += r.retard ? `${r.retard.nom} arrivé à ${r.retard.heure}\n\n` : `Aucun retard signalé.\n\n`;
+
+    // Départ hâtif
+    txt += `▸ DÉPART HÂTIF\n`;
+    txt += r.depart ? `${r.depart.nom} parti à ${r.depart.heure}\n\n` : `Aucun départ hâtif signalé.\n\n`;
+
+    // Événements
+    txt += `▸ ÉVÉNEMENTS\n`;
+    txt += (r.evenements || `Aucun événement particulier signalé.`) + `\n\n`;
+
+    // Message agents
+    txt += `▸ MESSAGE — AGENTS ET LIEUTENANTS\n`;
+    txt += (r.messageAgents || `Aucun message à transmettre.`) + `\n\n`;
+
+    // Bris
+    txt += `▸ BRIS — ÉQUIPEMENTS\n`;
+    if (r.bris && r.bris.length > 0) {
+      r.bris.forEach(b => {
+        txt += b.details ? `${b.type}-${b.numero} : ${b.details}\n` : `${b.type}-${b.numero}\n`;
+      });
+    } else {
+      txt += `Aucun bris signalé.\n`;
+    }
+    txt += `\n`;
+
+    // Message Jérémie
+    txt += `▸ MESSAGE — COORDONNATEUR JÉRÉMIE\n`;
+    txt += (r.messageJeremie || `Aucun message à transmettre.`) + `\n\n`;
+
+    txt += `${sep}\n`;
+    
+
+    return txt;
+  }
+
+  /* ── VALIDATION ── */
+  function validerFormulaire() {
+    const form = document.getElementById('rapportForm');
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return false;
+    }
+    return true;
+  }
+
+  /* ── ACTIONS ── */
+  function genererRapportSeulement() {
+    if (!validerFormulaire()) return;
+    document.getElementById('rapportGenere').innerHTML = construireApercuHTML();
+    const zone = document.getElementById('zoneRapport');
+    zone.classList.remove('hidden');
+    setTimeout(() => zone.scrollIntoView({behavior: 'smooth', block: 'start'}), 50);
+  }
+
+  function copierRapport() {
+    navigator.clipboard.writeText(construireRapport());
+    showToast('✓ Rapport copié dans le presse-papier.');
+  }
+
+  function envoyerRapport() {
+    if (!validerFormulaire()) return;
+    genererRapportSeulement();
+    const r    = lireDonneesRapport();
+    const dest = 'jeremie.mathieu@congresmtl.com,LieutenantsCDQC@congresmtl.com';
+    const sujet = encodeURIComponent(`Rapport de fin de quart — ${r.quart} — ${r.date}`);
+    const corps = encodeURIComponent(construireRapport());
+    window.location.href = `mailto:${dest}?subject=${sujet}&body=${corps}`;
+  }
+</script>
+
+</body>
+</html>
